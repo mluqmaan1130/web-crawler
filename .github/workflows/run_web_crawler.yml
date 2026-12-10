@@ -1,0 +1,43 @@
+name: Run Static Site Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Static site URL to crawl and audit'
+        default: 'https://example.com'
+        required: true
+        type: string
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run website crawler
+        env:
+          SITE_URL: ${{ github.event.inputs.site_url }}
+        run: node web-crawler.js "$SITE_URL"
+
+      - name: Get current date
+        if: always()
+        id: date
+        run: echo "date_now=$(date +'%Y-%m-%dT%H-%M-%S')" >> $GITHUB_ENV
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-site-audit-results-${{ env.date_now }}
+          path: site_audit_report.txt

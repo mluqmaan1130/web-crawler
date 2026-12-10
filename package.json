@@ -1,0 +1,17 @@
+{
+  "name": "web-crawler",
+  "version": "1.0.0",
+  "description": "Static site audit crawler powered by Puppeteer",
+  "main": "web-crawler.js",
+  "private": true,
+  "scripts": {
+    "start": "node web-crawler.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "p-limit": "^6.2.0",
+    "puppeteer": "^24.4.0"
+  }
+}
